@@ -5,8 +5,6 @@
 
 <div class="container-fluid py-4">
 
-    <!-- BREADCRUMB -->
-
     <div class="mb-4">
 
         <small class="text-uppercase fw-semibold text-secondary">
@@ -31,8 +29,6 @@
 
     </div>
 
-    <!-- HEADER -->
-
     <div class="d-flex justify-content-between align-items-start flex-wrap gap-3 mb-4">
 
         <div>
@@ -40,8 +36,6 @@
             <h1 class="fw-bold display-6 mb-3">
                 {{ note.titre }}
             </h1>
-
-            <!-- META -->
 
             <div class="d-flex flex-wrap align-items-center gap-4 text-muted">
 
@@ -68,12 +62,9 @@
 
         </div>
 
-        <!-- ACTIONS -->
-
         <div class="d-flex gap-3">
 
-            <a href="{% url 'modifier_note' note.id %}"
-               class="btn btn-light border">
+            <a href="{% url 'modifier_note' note.id %}" class="btn btn-light border">
 
                 <i class="fa-solid fa-pen me-2"></i>
 
@@ -81,8 +72,7 @@
 
             </a>
 
-            <a href="{% url 'supprimer_note' note.id %}"
-               class="btn btn-danger">
+            <a href="{% url 'supprimer_note' note.id %}" class="btn btn-danger">
 
                 <i class="fa-solid fa-trash me-2"></i>
 
@@ -94,11 +84,7 @@
 
     </div>
 
-    <!-- CARD DETAIL -->
-
     <div class="card border-0 shadow-sm rounded-3 overflow-hidden">
-
-        <!-- IMAGE -->
 
         {% if note.image %}
         
@@ -108,11 +94,10 @@
             alt="{{ note.titre }}">
         {% else %}
 
-       
         <img src="https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?q=80&w=800"
-             class="img-fluid"
-             style="height: 500px; object-fit: cover;"
-             alt="image activité">
+            class="img-fluid"
+            style="height: 500px; object-fit: cover;"
+            alt="image activité">
          {% endif %}
        
 
@@ -128,7 +113,15 @@
 
             </p>
 
-            
+            <div class="border-top pt-4">
+                <h3 class="fw-bold mb-4">Résumé IA</h3>
+
+                <div id="resumer-container" class="text-secondary">
+
+                    Cliquez sur le bouton pour générer un résumé IA.
+
+                </div>
+            </div>
 
         </div>
 
@@ -136,9 +129,7 @@
 
     <div class="d-flex justify-content-between align-items-center flex-wrap gap-3 mt-5 border-top pt-4">
 
-
-        <a href="{% url 'liste_note' %}"
-           class="text-decoration-none fw-semibold text-secondary">
+        <a href="{% url 'liste_note' %}" class="text-decoration-none fw-semibold text-secondary">
 
             <i class="fa-solid fa-arrow-left me-2"></i>
 
@@ -146,8 +137,74 @@
 
         </a>
 
+        <button id="generate-resume-btn" class="btn btn-dark">
+
+            <i class="fa-solid fa-wand-magic-sparkles me-2"></i>
+
+            Résumer avec IA
+
+        </button>
+
     </div>
 
 </div>
+
+<script>
+
+    const button = document.getElementById('generate-resume-btn')
+
+    const container = document.getElementById('resumer-container')
+
+    button.addEventListener('click', async () => {
+
+        container.innerHTML = `
+            <div class="spinner-border text-dark" role="status"></div>
+        `
+        button.disabled = true
+
+        try {
+
+            const response = await fetch(
+
+                "{% url 'resumer_note' note.id %}",
+
+                {
+                    method: 'POST',
+
+                    headers: {
+
+                        'X-CSRFToken': '{{ csrf_token }}',
+
+                        'Content-Type': 'application/json'
+
+                    }
+
+                }
+
+            )
+
+            const data = await response.json()
+
+            container.innerHTML = `
+
+                <div class="alert alert-light border rounded-3">${data.resume}</div>
+
+            `
+            button.disabled = false
+
+        }
+
+        catch(error) {
+
+            container.innerHTML = `
+
+                <div class="alert alert-danger">Erreur génération résumé.</div>
+
+            `
+        }
+
+    })
+
+</script>
 
 {% endblock %}

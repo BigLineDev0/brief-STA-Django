@@ -45,6 +45,7 @@ STA permet donc de :
 - Supprimer une activité
 - Voir les détails d’une activité
 - Upload d’images
+- Résumer de l'activité avec l'IA
 
 ## Gestion des catégories
 
@@ -95,8 +96,8 @@ git clone https://github.com/BigLineDev0/brief-STA-Django
 
 ### Appliquer les migrations
 
-python manage.py makemigrations
-python manage.py migrate
+- python manage.py makemigrations
+- python manage.py migrate
 
 ### Lancer le serveur
 

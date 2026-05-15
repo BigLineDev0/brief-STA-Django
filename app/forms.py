@@ -65,28 +65,4 @@ class RegisterForm(UserCreationForm):
                 'class': 'form-control'
 
             })
-            
-class CustomLoginForm(AuthenticationForm):
-
-    username = forms.CharField(
-
-        widget=forms.TextInput(
-            attrs={
-                'class': 'form-control py-3 rounded-4',
-                'placeholder': 'Nom utilisateur'
-            }
-        )
-
-    )
-
-    password = forms.CharField(
-
-        widget=forms.PasswordInput(
-            attrs={
-                'class': 'form-control py-3 rounded-4',
-                'placeholder': 'Mot de passe'
-            }
-        )
-
-    )
     

@@ -47,17 +47,24 @@
                 Entrer vos coordonnées pour acceder à votre espace
               </p>
             </div>
+            {% if form.errors %}
+            <div class="alert alert-danger">
+              <i class="fa-solid fa-exclamation-circle me-2"></i>
+              Nom d'utilisateur ou mot de passe incorrect.
+            </div>
+            {% endif %}
 
-            <form method="POST">
+            <form method="POST" action="{% url 'login' %}">
               {% csrf_token %}
-
 
                 <div class="mb-4">
                     <label class="form-label fw-semibold text-uppercase small">
                         Nom d’utilisateur ou Email
                     </label>
 
-                    <div class="input-group">{{ form.username }}</div>
+                    <div class="input-group">
+                      <input type="text" class="form-control" name="username">
+                    </div>
                 </div>
 
                 <div class="mb-4">
@@ -65,7 +72,9 @@
                     Mot de passe
                 </label>
 
-                <div class="input-group">{{ form.password }}</div>
+                <div class="input-group">
+                  <input type="text" class="form-control" name="password">
+                </div>
                 </div>
 
                 <button type="submit" class="btn btn-dark w-100">

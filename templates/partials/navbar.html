@@ -13,8 +13,15 @@
                 <i class="fa-solid fa-bell fs-5"></i>
 
                 <div class="text-end">
-                    <h6 class="m-0 fw-bold">Aliou</h6>
-                    <small class="text-muted">ADMINISTRATEUR</small>
+                    {% if user.is_authenticated %}
+                    <h6 class="m-0 fw-bold">{{ user.username }} </h6>
+                        {% if user.is_staff %}
+                        
+                            <small class="text-muted">ADMINISTRATEUR</small>
+                        {% else %}
+                            <small class="text-muted">UTILISATEUR</small>
+                        {% endif %}
+                    {% endif %}
                 </div>
 
                 <img src="https://i.pravatar.cc/100"

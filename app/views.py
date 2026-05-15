@@ -1,29 +1,26 @@
+from django.http import JsonResponse
 from django.shortcuts import render
-from .models import Note, Thematique
 
-from django.views.generic import ListView, DetailView, TemplateView
+from .models import Note, Thematique
+from django.db.models import Count
+
+from django.views.generic import ListView, DetailView, TemplateView, View
 from django.views.generic.edit import CreateView, UpdateView, DeleteView
 from django.contrib.auth.views import LoginView
 from django.contrib.auth.mixins import LoginRequiredMixin, UserPassesTestMixin
 from django.urls import reverse_lazy, reverse
+from django.shortcuts import get_object_or_404
 from django.contrib.auth.forms import UserCreationForm
 from django.contrib.auth.models import User
 
-from .forms import NoteForm, CategorieForm, RegisterForm, CustomLoginForm
+from .forms import NoteForm, CategorieForm, RegisterForm
+from .utilis import resumer_activite
 
 # Inscrire un utilisateur
 class InscriptionCreateView(CreateView):
     form_class = RegisterForm
-
     template_name = 'registration/register.html'
-    success_url = reverse_lazy('accounts/login')
-    
-
-class CustomLoginView(LoginView):
-
-    template_name = 'registration/login.html'
-
-    authentication_form = CustomLoginForm
+    success_url = reverse_lazy('login')
     
 
 class DashboardView(LoginRequiredMixin, TemplateView):
@@ -56,6 +53,12 @@ class CategorieListView(LoginRequiredMixin, ListView):
     model = Thematique
     template_name = 'categories/liste.html'
     context_object_name = 'categories'
+    
+    def get_queryset(self):
+
+        return Thematique.objects.annotate(
+            total_activites=Count('notes')
+        )
         
     def get_context_data(self, **kwargs):
         context = super().get_context_data(**kwargs)
@@ -96,7 +99,7 @@ class NoteListView(LoginRequiredMixin, ListView):
     template_name = 'notes/liste.html'
     context_object_name = 'notes'
     
-    paginate_by = 2
+    paginate_by = 3
     ordering = ['-date_ajout']
     
 # Détail d'une note
@@ -104,6 +107,7 @@ class NoteDetailView(LoginRequiredMixin, DetailView):
     model = Note
     template_name = 'notes/detail.html'
     context_object_name = 'note'
+    
    
 # Créer une note 
 class NoteCreateView(LoginRequiredMixin, CreateView):
@@ -139,4 +143,22 @@ class NoteDeleteView(LoginRequiredMixin, UserPassesTestMixin, DeleteView):
         return self.get_object().user == self.request.user
     
     def get_success_url(self):
-        return reverse('liste_note')   
+        return reverse('liste_note')
+    
+    
+# resumer note avec IA
+class GenererResumeView(View):
+
+    def post(self, request, pk):
+
+        note = Note.objects.get(pk=pk)
+
+        resume = resumer_activite(
+            note.description
+        )
+
+        return JsonResponse({
+
+            'resume': resume
+
+        })

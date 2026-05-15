@@ -1,7 +1,8 @@
-{% extends 'base.html' %} {% load static %} {% block content %}
+{% extends 'base.html' %} 
+{% load static %} 
+{% block content %}
 
 <div class="container-fluid">
-  <!-- HEADER -->
 
   <div class="d-flex justify-content-between align-items-center mb-4">
     <div>
@@ -19,18 +20,12 @@
     </a>
   </div>
 
-  <!-- FILTERS -->
-
   <div class="card border-0 shadow-sm rounded-4 mb-4">
     <div class="card-body">
       <div class="row g-3">
-        <!-- SEARCH -->
-
         <div class="col-lg-5">
           <div class="position-relative">
-            <i
-              class="fa-solid fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"
-            ></i>
+            <i class="fa-solid fa-search position-absolute top-50 start-0 translate-middle-y ms-3 text-muted"></i>
 
             <input
               type="text"
@@ -46,21 +41,17 @@
           <select class="form-select">
             <option>Toutes les catégories</option>
 
-            <option>Infrastructure</option>
+            <option>Bug</option>
 
-            <option>Sécurité</option>
+            <option>Veille</option>
 
-            <option>Développement</option>
+            <option>Reunion</option>
           </select>
         </div>
-
-        <!-- DATE -->
 
         <div class="col-lg-2">
           <input type="date" class="form-control" />
         </div>
-
-        <!-- RESET -->
 
         <div class="col-lg-2">
           <button class="btn btn-light border w-100">
@@ -135,10 +126,7 @@
                 <i class="fa-solid fa-eye"></i>
               </a>
               {% if request.user == note.user %}
-              <a
-                href="{% url 'modifier_note' note.id %}"
-                class="text-secondary"
-              >
+              <a href="{% url 'modifier_note' note.id %}" class="text-secondary">
                 <i class="fa-solid fa-pen-to-square"></i>
               </a>
 

@@ -1,6 +1,6 @@
 from django.urls import path
-from .views import CategorieListView, CategorieCreateView, CategorieUpdateView, CategorieDeleteView, NoteListView, NoteDetailView, NoteCreateView, NoteUpdateView, NoteDeleteView, DashboardView, InscriptionCreateView, CustomLoginView
-from . import views
+from .views import CategorieListView, CategorieCreateView, CategorieUpdateView, CategorieDeleteView, NoteListView, NoteDetailView, NoteCreateView, NoteUpdateView, NoteDeleteView, DashboardView, InscriptionCreateView, GenererResumeView
+
 from django.conf.urls.static import static
 from django.conf import settings
 
@@ -8,7 +8,6 @@ urlpatterns = [
     path('', DashboardView.as_view(), name='home'),
     
     path('accounts/register', InscriptionCreateView.as_view(), name='register'),
-    path('accounts/login', CustomLoginView.as_view(), name='login'),
     
     path('categories', CategorieListView.as_view(), name='liste_categorie'),
     path('categories/ajouter', CategorieCreateView.as_view(), name='ajouter_categorie'),
@@ -20,6 +19,7 @@ urlpatterns = [
     path('notes/ajouter', NoteCreateView.as_view(), name='ajouter_note'),
     path('notes/<int:pk>/modifier', NoteUpdateView.as_view(), name='modifier_note'),
     path('notes/<int:pk>/supprimer', NoteDeleteView.as_view(), name='supprimer_note'),
+    path('notes/<int:pk>/resumer', GenererResumeView.as_view(), name='resumer_note'),
     
 ]
 

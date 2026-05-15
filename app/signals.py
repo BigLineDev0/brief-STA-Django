@@ -13,6 +13,7 @@ def notification_note(sender, instance, created, **kwargs):
         
     print("-" * 40)
     print("Nouvelle note a été ajouté.")
+    
     print(f"Titre: {titre}")
     print(f"Catégorie: {categorie}")
     print(f"Auteur: {auteur}")
