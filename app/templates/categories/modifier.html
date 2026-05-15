@@ -1,0 +1,65 @@
+{% extends 'base.html' %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <div class="mb-4">
+
+        <small class="text-uppercase fw-semibold text-secondary">
+
+            <a href="{% url 'liste_categorie' %}" class="text-decoration-none text-secondary">
+                Catégorie
+            </a>
+
+            <i class="fa-solid fa-chevron-right mx-2"></i>
+
+            <span class="text-dark">
+                Modifier une Catégorie
+            </span>
+
+        </small>
+
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3">
+
+        <div class="card-body p-5">
+
+            <form method="POST">
+
+                {% csrf_token %}
+
+                <div class="mb-4">
+
+                    <label class="form-label">
+
+                        Nom de la catégorie
+
+                    </label>
+
+                    {{ form.libelle }}
+
+                </div>
+
+                <div class="d-flex justify-content-end gap-3">
+
+                    <a href="{% url 'liste_categorie' %}" class="btn btn-secondary border">
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="btn btn-dark">
+                        Modifier
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+</div>
+
+{% endblock %}

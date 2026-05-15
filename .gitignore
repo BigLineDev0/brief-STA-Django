@@ -1,0 +1,12 @@
+.venv
+.env
+
+config/__pycache__
+__init__.cpython-312.pyc
+settings.cpython-312.pyc
+urls.cpython-312.pyc
+wsgi.cpython-312.pyc
+
+__pycache__/
+
+app/__pycache__/

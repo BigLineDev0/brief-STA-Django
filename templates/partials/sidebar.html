@@ -1,0 +1,56 @@
+  <div class="sidebar">
+
+        <div>
+
+            <div class="logo d-flex align-items-center gap-3">
+                <div class="logo-box">
+                    <i class="fa-solid fa-layer-group"></i>
+                </div>
+                <h4 class="m-0 fw-bold">STA</h4>
+            </div>
+
+            <div class="menu">
+
+                <a href="{% url 'home' %}" class="active">
+                    <i class="fa-solid fa-chart-pie"></i>
+                    Dashboard
+                </a>
+
+                <a href="{% url 'liste_note' %}">
+                    <i class="fa-solid fa-list"></i>
+                    Mes activités
+                </a>
+
+                <a href="{% url 'ajouter_note' %}">
+                   <i class="fa-solid fa-square-plus"></i>
+                    Nouvelle activité
+                </a>
+
+                <a href="{% url 'liste_categorie' %}">
+                    <i class="fa-solid fa-tag"></i>
+                    Catégories
+                </a>
+
+            </div>
+
+        </div>
+
+        <div class="sidebar-bottom">
+
+            <a href="#" class="menu-link text-decoration-none text-dark d-flex align-items-center gap-3 mb-3">
+                <i class="fa-solid fa-user-circle"></i>
+                Profil
+            </a>
+            <div class="menu-link text-decoration-none text-dark d-flex align-items-center gap-3">
+                <form method="post" action="{% url 'logout' %}">
+                    {% csrf_token %}
+                    <button type="submit" class="btn btn-danger">
+                        <i class="fa-solid fa-arrow-right-from-bracket"></i>
+                        Se déconnecter
+                    </button>
+                </form>
+            </div>
+
+        </div>
+
+    </div>

@@ -1,0 +1,178 @@
+{% extends 'base.html' %} {% load static %} {% block content %}
+
+<div class="container-fluid">
+  <!-- HEADER -->
+
+  <div class="d-flex justify-content-between align-items-center mb-4">
+    <div>
+      <h2 class="fw-bold">Gestion des catégories</h2>
+
+      <p class="text-muted mb-0">
+        Organisez vos activités en définissant des thématiques claires.
+      </p>
+    </div>
+
+    <button class="btn btn-dark" data-bs-toggle="modal" data-bs-target="#categoryModal">
+      <i class="fa-solid fa-plus me-2"></i>
+
+      Ajouter une catégorie
+    </button>
+  </div>
+
+  <!-- TABLE -->
+  <div class="table-card">
+    <div class="table-responsive">
+      <table class="table align-middle mb-0">
+        <thead>
+          <tr>
+            <th class="text-uppercase text-secondary small">
+              Nom de la catégorie
+            </th>
+            <th class="text-uppercase text-secondary small">
+              Nombre activités
+            </th>
+            <th class="text-uppercase text-secondary small">
+              Actions
+            </th>
+          </tr>
+        </thead>
+
+        <tbody>
+            {% for cat in categories %}
+                <tr>
+                    <td>{{ cat.libelle }}</td>
+                    <td>
+                        <span class="badge rounded-pill text-bg-secondary"> 
+                            {{cat.total_activites }} activités
+                        </span>
+                    </td>
+
+                    <td class="d-flex justify-content-start gap-3 fs-5">
+                    <a href="{% url 'modifier_categorie' cat.id %}" class="text-secondary">
+                        <i class="fa-solid fa-pen-to-square"></i>
+                    </a>
+
+                    <a href="{% url 'supprimer_categorie' cat.id %}" class="text-danger">
+                        <i class="fa-solid fa-trash"></i>
+                    </a>
+                    </td>
+                  
+                  {% empty %}
+
+                    <p class="text-muted">
+
+                      Aucune catégorie.
+
+                    </p>
+                </tr>
+            {% endfor %}
+          
+        </tbody>
+      </table>
+    </div>
+
+    <!-- PAGINATION -->
+
+   
+
+  </div>
+
+
+  <div class="d-flex justify-content-end align-items-center p-4">
+    {% if is_paginated %}
+
+    <nav aria-label="Pagination">
+      <ul class="pagination">
+        <!-- PREVIOUS -->
+
+        {% if page_obj.has_previous %}
+
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.previous_page_number }}" aria-label="Previous">
+            <span aria-hidden="true"> &laquo; </span>
+          </a>
+        </li>
+
+        {% else %}
+
+        <li class="page-item disabled">
+          <span class="page-link"> &laquo; </span>
+        </li>
+
+        {% endif %}
+
+        <!-- PAGE NUMBERS -->
+
+        {% for page_num in paginator.page_range %} 
+            {% if page_obj.number == page_num %}
+
+                <li class="page-item active">
+                    <span class="page-link"> {{ page_num }} </span>
+                </li>
+
+            {% else %}
+
+                <li class="page-item">
+                    <a class="page-link" href="?page={{ page_num }}"> {{ page_num }} </a>
+                </li>
+
+            {% endif %} 
+        {% endfor %}
+
+        <!-- NEXT -->
+
+        {% if page_obj.has_next %}
+
+        <li class="page-item">
+          <a class="page-link" href="?page={{ page_obj.next_page_number }}" aria-label="Next">
+            <span aria-hidden="true"> &raquo; </span>
+          </a>
+        </li>
+
+        {% else %}
+
+        <li class="page-item disabled">
+          <span class="page-link"> &raquo; </span>
+        </li>
+
+        {% endif %}
+      </ul>
+    </nav>
+
+    {% endif %}
+  </div>
+
+</div>
+
+<!-- MODAL CREER -->
+<div class="modal fade" tabindex="-1" id="categoryModal">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">Nouvelle Categorie</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+      </div>
+      <div class="modal-body">
+        <form method="POST"  action="{% url 'ajouter_categorie' %}">
+          {% csrf_token %}
+
+          <div class="mb-4">
+            <label class="form-label text-uppercase small fw-semibold text-secondary">
+              Nom de la catégorie
+            </label>
+
+            {{ form.libelle }}
+          </div>
+          <div class="modal-footer">
+            <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">Annuler</button>
+            <button type="sumbit" class="btn btn-dark">Créer</button>
+        </div>
+        </form>
+      </div>
+      
+    </div>
+  </div>
+</div>
+
+
+{% endblock %}

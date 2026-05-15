@@ -1,0 +1,139 @@
+{% extends 'base.html' %}
+{% load static %}
+
+{% block content %}
+
+<div class="container-fluid py-4">
+
+    <!-- BREADCRUMB -->
+
+    <div class="mb-4">
+
+        <small class="text-uppercase fw-semibold text-secondary">
+
+            <a href="{% url 'liste_note' %}" class="text-decoration-none text-secondary">
+                Activités
+            </a>
+
+            <i class="fa-solid fa-chevron-right mx-2"></i>
+
+            <span class="text-dark">
+                Créer une activité
+            </span>
+
+        </small>
+
+    </div>
+
+    <div class="mb-5">
+
+        <h2 class="fw-bold">
+            Nouvelle activité
+        </h2>
+
+        <p class="text-muted fs-6">
+            Remplissez les informations ci-dessous pour documenter une nouvelle intervention ou tâche.
+        </p>
+
+    </div>
+
+    <div class="card border-0 shadow-sm rounded-3">
+
+        <div class="card-body p-5">
+
+            <form method="POST" enctype="multipart/form-data">
+
+                {% csrf_token %}
+
+                <div class="mb-5">
+
+                    <label class="form-label text-uppercase fw-semibold text-secondary small mb-3">
+
+                        Titre de l'activité
+
+                    </label>
+
+                   {{form.titre }}
+
+                </div>
+
+                <div class="mb-5">
+
+                    <label class="form-label text-uppercase fw-semibold text-secondary small mb-3">
+
+                        Catégorie
+
+                    </label>
+
+                    {{form.categorie }}
+
+                </div>
+
+                <div class="mb-5">
+
+                    <label class="form-label text-uppercase fw-semibold text-secondary small mb-3">
+
+                        Description détaillée
+
+                    </label>
+
+                    {{ form.description }}
+
+                </div>
+
+
+                <div class="mb-5">
+
+                    <label class="form-label text-uppercase fw-semibold text-secondary small mb-3">
+
+                        Image de preuve
+
+                    </label>
+
+                    {{ form.image }}
+                    <small class="text-muted small mt-3">
+                        PNG, JPG ou WEBP jusqu'à 10MB
+                    </small>
+
+                </div>
+
+
+                <div class="d-flex justify-content-end gap-3 border-top pt-4">
+
+                    <a href="{% url 'liste_note' %}" class="btn btn-light border">
+                        Annuler
+                    </a>
+
+                    <button type="submit" class="btn btn-dark">
+                        Enregistrer l'activité
+                    </button>
+
+                </div>
+
+            </form>
+
+        </div>
+
+    </div>
+
+    <!-- INFO NOTE -->
+
+    <div class="alert border-0 bg-light rounded-4 mt-5 p-4 d-flex align-items-start gap-3">
+
+        <i class="fa-solid fa-circle-info mt-1 text-secondary"></i>
+
+        <small class="text-secondary">
+
+            <strong>NOTE :</strong>
+
+            L'activité sera publiée immédiatement et visible par tous les membres
+            de l'équipe ayant les droits de lecture sur la catégorie sélectionnée.
+            Vous pourrez la modifier ultérieurement si nécessaire.
+
+        </small>
+
+    </div>
+
+</div>
+
+{% endblock %}
